@@ -1,12 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import WorksView from '../views/WorksView.vue'
 import AboutView from '../views/AboutView.vue'
 import AddBookView from '../views/AddBookView.vue'
 import BooksView from '@/views/BooksView.vue'
 import BookView from '@/views/BookView.vue'
 import RemoveBook from '@/views/RemoveBook.vue'
 import BookModify from '@/views/BookModify.vue'
+import { msalInstance } from '@/msalInstance'
+import { loginRequest } from '@/authConfig'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -36,18 +37,29 @@ const router = createRouter({
       path: '/add-book',
       name: 'add-book',
       component: AddBookView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/remove-books',
       name: 'remove',
       component: RemoveBook,
+      meta: { requiresAuth: true },
     },
     {
       path: '/modify/:id',
       name: 'modify',
       component: BookModify,
+      meta: { requiresAuth: true },
     },
   ],
+})
+
+// Les routes d'écriture exigent un compte Microsoft connecté
+router.beforeEach(async (to) => {
+  if (to.meta.requiresAuth && msalInstance.getAllAccounts().length === 0) {
+    await msalInstance.loginRedirect(loginRequest)
+    return false
+  }
 })
 
 export default router

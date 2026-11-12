@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import SearchBar from './components/SearchBar.vue'
+import LoginButton from './components/LoginButton.vue'
 </script>
 
 <template>
@@ -22,7 +23,10 @@ import SearchBar from './components/SearchBar.vue'
       </div>
 
       <!-- <SearchBar @run-emission-func="emitTest"></SearchBar> -->
-      <SearchBar></SearchBar>
+      <div class="header-actions">
+        <SearchBar></SearchBar>
+        <LoginButton></LoginButton>
+      </div>
     </header>
     <img class="svg top" style="grid-area: top-svg" src="./assets/waves-top.svg" alt="" />
     <RouterView :key="$route.fullPath" />
@@ -93,6 +97,12 @@ header {
       content: '○';
     }
   }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 header div {
