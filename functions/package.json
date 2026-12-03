@@ -1,0 +1,13 @@
+{
+  "name": "octet-litteraire-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fonctions serverless (Azure Functions) de L'0ctet Littéraire",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0"
+  }
+}

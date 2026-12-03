@@ -27,7 +27,19 @@ apiClient.interceptors.request.use(async (config) => {
   return config
 })
 
+// Client pour les fonctions serverless (Azure Functions).
+// En dev : /fn est redirigé par Vite vers `func start` (localhost:7071).
+// En prod : VITE_FUNCTIONS_URL = https://<function-app>.azurewebsites.net/api
+const functionsClient = axios.create({
+  baseURL: import.meta.env.VITE_FUNCTIONS_URL || '/fn',
+  headers: { Accept: 'application/json' },
+})
+
 export default {
+  // Note moyenne calculée par la fonction serverless bookRating
+  getBookRating(id) {
+    return functionsClient.get(`/rating/${id}`)
+  },
   getBook(id) {
     return apiClient.get(`/ouvrages/${id}`)
   },

@@ -11,8 +11,13 @@ export default defineConfig({
     vueDevTools(),
   ],
   server: {
-    // En dev : /api/... est redirigé vers json-server (npm run api)
+    port: 5173,
+    strictPort: true,
     proxy: {
+      '/fn': {
+        target: 'http://localhost:7071',
+        rewrite: (path) => path.replace(/^\/fn/, '/api'),
+      },
       '/api': {
         target: 'http://localhost:3000',
         rewrite: (path) => path.replace(/^\/api/, ''),

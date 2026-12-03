@@ -12,32 +12,9 @@ const comments = ref(null)
 
 const props = defineProps(['id'])
 
-// returns the rating of a book, Takes the book's id.
-function GetBookRatings(bookId) {
-  if (!comments.value) return 1
-
-  let commentRatings = []
-  let commentsForBook = []
-
-  // Gets all the the comments that are from the bookId
-  commentsForBook = comments.value.filter((comment) => {
-    return comment.ouvrageId == bookId
-  })
-
-  // gets all the ratings for the comments
-  commentsForBook.forEach((comment) => {
-    // console.log('rating : ' + comment.rating)
-    commentRatings.push(comment.rating)
-  })
-
-  // Gets the comment avg
-  const commentAvg =
-    Math.round(commentRatings.reduce((sum, currentValue) => sum + currentValue, 0) / commentRatings.length)
-
-  // console.log("comment Average: " + commentAvg)
-
-  return commentAvg ? commentAvg : null
-}
+// Note moyenne calculée côté serveur par la fonction serverless bookRating
+// (avant : calculée ici en téléchargeant TOUS les commentaires)
+const rating = ref(null)
 
 function getComments(bookId) {
   if (!comments.value) return []
@@ -48,6 +25,13 @@ onMounted(() => {
   Service.getBook(props.id)
     .then((response) => {
       book.value = response.data
+    })
+    .catch((error) => {
+      console.log(error)
+    })
+  Service.getBookRating(props.id)
+    .then((response) => {
+      rating.value = response.data
     })
     .catch((error) => {
       console.log(error)
@@ -72,7 +56,10 @@ onMounted(() => {
       <p>Extrait: <a :href="book.extrait">lien</a></p>
       <p>Auteur: {{ book.auteur.prenom }} {{ book.auteur.nom }}</p>
       <p>Edition: {{ book.editeur }} {{ book.anneeEdition }}</p>
-      <p>Note: {{ GetBookRatings(id) }} / 5</p>
+      <p v-if="rating && rating.moyenne !== null">
+        Note: {{ rating.moyenne }} / 5 ({{ rating.nbAvis }} avis)
+      </p>
+      <p v-else-if="rating">Note: pas encore d'avis</p>
     </div>
     <h2 class="summary-header">Summary</h2>
     <p class="summary-text">{{ book.resume }}</p>

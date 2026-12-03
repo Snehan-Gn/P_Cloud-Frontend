@@ -3,6 +3,7 @@
 interface ImportMetaEnv {
   readonly VITE_AZURE_CLIENT_ID: string
   readonly VITE_AZURE_TENANT_ID: string
+  readonly VITE_FUNCTIONS_URL?: string
 }
 
 interface ImportMeta {
