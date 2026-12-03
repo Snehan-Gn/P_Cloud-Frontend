@@ -24,6 +24,9 @@ jobs:
           node-version: '24.x'
 
       - name: npm install, build, and test
+        env:
+          VITE_AZURE_CLIENT_ID: ${{ vars.VITE_AZURE_CLIENT_ID }}
+          VITE_AZURE_TENANT_ID: ${{ vars.VITE_AZURE_TENANT_ID }}
         run: |
           npm install
           npm run build --if-present
